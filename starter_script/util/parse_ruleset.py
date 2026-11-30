@@ -133,12 +133,10 @@ def main():
     with open("./starter_script/util/ruleset-parsing.txt", "w") as file:
         file.write("Unique used layers:\n")
         
-        for i in range(len(used_layers)):
-            file.write(f'{i+1}: {used_layers[i]}\n')
+        file.writelines(f'{i+1}: {used_layers[i]}\n' for i in range(len(used_layers)))
 
         file.write("linked attrs:\n")
-        for key, val in linked_attrs.items():
-            file.write(f'{key}: {val}\n')
+        file.writelines(f'{key}: {val}\n' for key, val in linked_attrs.items())
 
 if __name__ == "__main__":
     main()
