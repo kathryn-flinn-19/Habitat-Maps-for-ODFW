@@ -29,11 +29,6 @@
 ### In script.py/RegionalDataLayers():
 - Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.shp`.
 
-### In data/species/kitfox/kit_fox.yaml:
-- Set your `habitat_model` variable to the path to `data\species\kit_fox\mKIFOx_CONUS_HabModel_2001v1.json`
-- Set your `species_range` variable to the path to `data\species\kit_fox\mKIFOx_CONUS_Range_2001v1.shp`
-- Set your `inaturalist_observations` variable to the path to `data\species\kit_fox\inaturalist\observations-758741.csv`
-
 ## Front End
 
 As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
