@@ -27,9 +27,6 @@
 
 ## Set your data paths
 ### In script.py/RegionalDataLayers():
-- Set your `northwest.gap_land_cover` to the path to the raster dataset inside the downloaded folder, such as `C:\Users\<your_username>\Downloads\lcgap_nw\lcgap_nw`
-- Set your `northwest.elevation` to the path to the raster dataset inside the downloaded folder, such as `C:\Users\<your_username>\Downloads\elev_nw\elev_nw`
-- Set your `northwest.hydrography` to the path to `data/hydrography/GAPHydroData/nw`
 - Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.tif`.
 
 ### In data/species/kitfox/kit_fox.yaml:
@@ -41,6 +38,7 @@
 
 As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
 
+`npm i or npm install`
 ` npm install svelte`
 ` npm install D3`
 
