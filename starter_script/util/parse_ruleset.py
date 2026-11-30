@@ -130,13 +130,15 @@ def main():
 
                 list_attrs_by_link(species_info["input_layers"], linked_attrs)                
     
-    print("unique used layers:")
-    for i in range(len(used_layers)):
-        print(i+1, ": ", used_layers[i])
+    with open("./starter_script/util/ruleset-parsing.txt", "w") as file:
+        file.write("Unique used layers:\n")
+        
+        for i in range(len(used_layers)):
+            file.write(f'{i+1}: {used_layers[i]}\n')
 
-    print("linked attrs:")
-    for key, val in linked_attrs.items():
-        print(key, ": ", val)
+        file.write("linked attrs:\n")
+        for key, val in linked_attrs.items():
+            file.write(f'{key}: {val}\n')
 
 if __name__ == "__main__":
     main()
