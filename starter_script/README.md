@@ -27,7 +27,7 @@
 
 ## Set your data paths
 ### In script.py/RegionalDataLayers():
-- Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.tif`.
+- Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.shp`.
 
 ### In data/species/kitfox/kit_fox.yaml:
 - Set your `habitat_model` variable to the path to `data\species\kit_fox\mKIFOx_CONUS_HabModel_2001v1.json`
