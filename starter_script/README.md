@@ -25,28 +25,5 @@
 - [Download the USGS raster data layers, clipped to Oregon.](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT)
 - Unzip this file and put the contents into your `data` folder.
 
-## Set your data paths
-### In script.py/RegionalDataLayers():
-- Set your `northwest.gap_land_cover` to the path to `data/gap_map/northwest/lcgap_nw`
-- Set your `northwest.elevation` to the path to `data/gap_map/northwest/lcgap_nw`
-- Set your `northwest.hydrography` to the path to `data/hydrography/GAPHydroData/nw`
-- Set your `southwest.gap_land_cover` to the path to `data/gap_map/southwest/lcgap_sw`
-- Set your `southwest.elevation` to the path to `data/elevation/southwest/elev_sw`
-- Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.shp`.
-
-## Front End
-
-As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
-
-`npm i or npm install`
-or:
-` npm install svelte`
-` npm install D3`
-
-To launch the front end run the following commands:
-
-```bash
-cd Habitat-Maps-for-ODFW/starter_script/frontend
-npm run dev
-```
-From there, ctrl + click on the localhost link provided in the terminal
+## Running the script
+- Navigate to the `starter_script` folder before attempting to run it, as all data paths are relative to that folder.

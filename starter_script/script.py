@@ -79,10 +79,10 @@ class Habitat:
 """
 @dataclass(frozen=True)
 class DataLayers:
-    gap_land_cover=Path("C:/Users/julia/OneDrive/Documents/capstone/Habitat-Maps-for-ODFW/starter_script/data/gap_map/lcgap_nw.tif")
-    elevation=Path("C:/Users/julia/OneDrive/Documents/capstone/Habitat-Maps-for-ODFW/starter_script/data/elevation/elev_nw_oregon.tif")
-    hydrography=Path("C:/Users/julia/OneDrive/Documents/capstone/Habitat-Maps-for-ODFW/starter_script/data/hydro")
-    state_boundaries= Path("C:/Users/julia/OneDrive/Documents/capstone/Habitat-Maps-for-ODFW/starter_script/data/boundaries/oregon.shp")
+    gap_land_cover=Path("data/gap_map/lcgap_nw.tif")
+    elevation=Path("data/elevation/elev_nw_oregon.tif")
+    hydrography=Path("data/hydro")
+    state_boundaries= Path("data/boundaries/cb_2024_us_state_20m.shp")
 
 """
     parses a given yaml file to return the values it included for habitat_model,
@@ -448,20 +448,24 @@ def plot_species_habitat(species_config_path: Path, title: str, output_path: Pat
         data_layers.gap_land_cover,
         preview_height=3500,
     )
+    print("Building species range layer...", flush=True)
     range_candidates = species_range_map(species_paths.species_range, grid_spec) if species_paths.species_range is not None else None
 
+    print("Processing land cover...", flush=True)
     land_cover_candidates = gap_land_cover_map(
         habitat,
         data_layers,
         grid_spec,
     )
 
+    print("Processing elevation...", flush=True)
     elevation_candidates = elevation_map(
         habitat,
         data_layers,
         grid_spec,
     )
 
+    print("Processing hydrography...", flush=True)
     hydrography_candidates = hydrography_map(
         habitat,
         data_layers,
@@ -477,6 +481,7 @@ def plot_species_habitat(species_config_path: Path, title: str, output_path: Pat
     if range_candidates is not None:
         candidate_maps.append(range_candidates)
 
+    print("Combining candidate maps...", flush=True)
     true_habitat_map = combine_candidate_maps(*candidate_maps)
     
 
@@ -486,6 +491,7 @@ def plot_species_habitat(species_config_path: Path, title: str, output_path: Pat
 
     # building out our figure: display the habitat map, then
     # add state lines, then add inaturalist data
+    print("Drawing map...", flush=True)
     fig, ax = plt.subplots(figsize=(12, 10))
     ax.imshow(
         true_habitat_map.data,
@@ -513,6 +519,7 @@ def plot_species_habitat(species_config_path: Path, title: str, output_path: Pat
     )
     ax.set_title(title)
     ax.set_axis_off()
+    print(f"Saving {output_path}...", flush=True)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
