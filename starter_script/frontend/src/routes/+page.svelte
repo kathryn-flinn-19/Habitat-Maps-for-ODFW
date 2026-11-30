@@ -80,8 +80,4 @@
 <!-- container for the map -->
 <svg bind:this={svgE1} class = "map" width="900" height="600"></svg>
 
-<!-- <button class = "edit" onclick={() => window.location.href = '/edit'}>Edit</button> -->
-
-<!-- <button class = "menu" onclick={() => window.location.href = '/menu'}>Menu</button> -->
-
 </div>
