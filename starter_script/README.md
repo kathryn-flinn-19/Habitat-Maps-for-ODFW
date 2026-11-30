@@ -39,6 +39,7 @@
 As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
 
 `npm i or npm install`
+or:
 ` npm install svelte`
 ` npm install D3`
 
