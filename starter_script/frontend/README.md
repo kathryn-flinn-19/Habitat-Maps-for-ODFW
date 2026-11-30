@@ -54,3 +54,18 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## Front End
+
+As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
+
+` npm install svelte`
+` npm install D3`
+
+To launch the front end run the following commands:
+
+```bash
+cd Habitat-Maps-for-ODFW/starter_script/frontend
+npm run dev
+```
+From there, ctrl + click on the localhost link provided in the terminal
