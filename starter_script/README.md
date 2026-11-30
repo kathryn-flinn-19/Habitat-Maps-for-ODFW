@@ -30,9 +30,7 @@
 - Set your `northwest.gap_land_cover` to the path to the raster dataset inside the downloaded folder, such as `C:\Users\<your_username>\Downloads\lcgap_nw\lcgap_nw`
 - Set your `northwest.elevation` to the path to the raster dataset inside the downloaded folder, such as `C:\Users\<your_username>\Downloads\elev_nw\elev_nw`
 - Set your `northwest.hydrography` to the path to `data/hydrography/GAPHydroData/nw`
-- Set your `southwest.gap_land_cover` to the path to the raster dataset inside the downloaded folder, such as `C:\Users\<your_username>\Downloads\lcgap_sw\lcgap_sw`
-- Set your `southwest.elevation` to the path to the raster dataset inside the downloaded folder, such as `C:\Users\<your_username>\Downloads\elev_sw\elev_sw`
-- Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.shp`.
+- Set your `state_boundaries` variable to the path to `data/boundaries/cb_2024_us_state_20m.tif`.
 
 ### In data/species/kitfox/kit_fox.yaml:
 - Set your `habitat_model` variable to the path to `data\species\kit_fox\mKIFOx_CONUS_HabModel_2001v1.json`
