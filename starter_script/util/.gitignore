@@ -1,0 +1,3 @@
+# ignore outputs of ruleset parser
+*.txt
+*.json
