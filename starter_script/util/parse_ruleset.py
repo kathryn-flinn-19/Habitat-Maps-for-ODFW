@@ -109,10 +109,140 @@ def rewrite_json_to_file(data_json: dict, file_path: str):
     with open(file_path, "w") as file:
         file.write(converted_str)
 
+def fix_hydro_layer(model: dict) -> list:
+    # use the intoBuff and fromBuff for each water type to infer its inclusion
+    layers = [
+    "s0t1v0n0",
+    "s0t1v0n1",
+    "s0t1v1n1",
+    "s0t1v2n0",
+    "s0t1v2n1",
+    "s0t2v0n0",
+    "s0t2v0n1",
+    "s0t3v0n0",
+    "s1t1v0n0",
+    "s1t1v0n1",
+    "s1t1v1n1",
+    "s1t1v2n0",
+    "s1t1v2n1",
+    "s1t2v0n0",
+    "s1t2v0n1",
+    "s1t3v0n0",
+    "s2t1v0n0",
+    "s2t1v0n1",
+    "s2t2v0n0",
+    "s2t2v0n1",
+    "s2t3v0n0",
+    ]
+
+    # need to investigate --- all flowing water is a superset of all standing water, right?
+    # because there's a layer for all flowing water minus the standing water, so I believe
+    # that this must be true
+
+    # ... again I must ask myself. if we don't exclude standing water in the fw layer, is
+    # it necessary to include the standing water layer? especially bc the standing water layer
+    # will not exclude flowing water... but then we have to wonder what speeds are included......... 
+
+    # really, I think we should check water salinity first. 
+        # all = delete everything not s0. 
+        # fresh = delete everything not s1. 
+        # brackish = delete everything not s2.
+    # this seems to trim it down the most, no?
+    
+    match model["strSalinity"]:
+        case "All Types":
+            layers = [l for l in layers if "s0" in l]
+        case "Freshwater Only":
+            layers = [l for l in layers if "s1" in l]
+        case "Brackish/Saltwater Only":
+            layers = [l for l in layers if "s2" in l]
+        case None:
+            layers = []
+            return layers       # no layers used in this model; cut it off now
+
+    # NOW check the ysnHydro- vals
+    # FW = false --> remove t1
+        # else, FW = true; then:
+            # strStreamVel = all --> remove t1 & !v0
+            # elif strStreamVel = fast --> remove t1 & !v1
+            # else strStreamVel = slow:
+                # OW = true --> remove t1v2 & !n0
+                # OW = false --> remove t1v2 & !n1
+
+    if model["ysnHydroFW"] == False:
+        # no flowing water
+        layers = [l for l in layers if "t1" not in l]
+    else:
+        match model["strStreamVel"]:
+            # I think this is equivalent to all????
+            # cause riddle me this, how does one have flowing water but no 
+            # stream velocity. it don't make no sense love
+            case None:      
+                # want to remove any layers that mask moving water. note that
+                # this keeps in standing water and wet veg, which will be handled 
+                # below
+                layers = [l for l in layers if "v0" in l]
+            case "Fast Only":
+                # make sure we don't accidentally exclude wv. not sure if this
+                # is actually needed here, but this will be checked below too
+                layers = [l for l in layers if "v1" in l or "t3" in l]
+            case "Slow Only":
+                # careful here! need to check whether standing water should be 
+                # removed, since it has v0. 
+                layers = [l for l in layers if "v2" in l or "t3" in l or "t2" in l]
+
+    # OW = false --> remove t2
+        # else, OW = true; then:
+            # strStreamVel != null: remove t2v0 & !n0
+            # strStreamVel = null: remove t1
+    if model["ysnHydroOW"] == False:
+        # no standing water
+        layers = [l for l in layers if "t2" not in l]
+        if model["ysnHydroFW"] == True:
+            # keep flowing water with standing water masked, plus keep WV 
+            layers = [l for l in layers if ("t1" in l and "n0" not in l) or "t3" in l]
+    else:
+        if model["ysnHydroFW"] == False:
+            # no flowing water
+            layers = [l for l in layers if "v0n0" not in l or "t3" in l]
+        else:
+            # flowing water IS included; take out the layer that masks flowing water
+            layers = [l for l in layers if "n1" not in l]
+
+    # WV = false --> remove t3
+        # else, WV = true; do nothing, since WV is handled / masked separately from OW/FW
+    if model["ysnHydroWV"] == False:
+        # no wet veg; remove wet veg (t3) layers
+        layers = [l for l in layers if "t3" not in l]
+
+    # we need both layers because the Buff- values are different for each
+    # ... or is it???? it differs for wet veg, but that's governed by different rules 
+    # as-is
+    # if "s0t1v0n0" in layers and "s0t2v0n0" in layers:
+    #     layers.remove("s0t2v0n0")
+
+    # if "s0t1v2n0" in layers and "s0t2v0n0" in layers:
+    #         layers.remove("s0t2v0n0")
+
+    return layers
+
+# ughhhhhh and how are we going to associate the intIntoBuff- and intFromBuff- for each layer?????
+# starting to feel like I maybe shouldn't have removed the "redundant" layers, because there are 
+# different Buff- vals for each... ughhhhhhhh
+
+def print_hydro_attrs_to_file(model: dict, file: Path):
+    with open(file, "a") as f:
+        f.writelines(f'ysnHydroFW: {model["ysnHydroFW"]}\nysnHydroOW: {model["ysnHydroOW"]}\n')
+        f.writelines(f'ysnHydroWV: {model["ysnHydroWV"]}\nstrStreamVel: {model["strStreamVel"]}\n')
+        f.writelines(f'strSalinity: {model["strSalinity"]}\n\n')
+
 """
     some simple proof-of-concept runs of the above utility functions
 """
 def main():
+    with open("./starter_script/util/hydro_data.txt", "w") as f:
+        f.truncate(0)
+    
     species_info = {}
 
     used_layers = []
@@ -125,8 +255,24 @@ def main():
                 with open(Path("./starter_script/data/species/" + folder + "/" + file), "r") as f:
                     species_info = json.load(f)
 
-                for m in species_info["models"].values():
-                    used_layers = extract_non_null_layers(m, used_layers, file)
+                for name, model in species_info["models"].items():
+                    # if both are included but have different values
+                    if (model["intFromBuffOW"] != model["intFromBuffFW"] 
+                        and model["ysnHydroOW"] == model["ysnHydroFW"]):
+                        print(f"{folder}-{name} FromOW: {model["intFromBuffOW"]} vs FromFW: {model["intFromBuffFW"]}")
+                    
+                    if (model["intIntoBuffOW"] != model["intIntoBuffFW"]
+                        and model["ysnHydroOW"] == model["ysnHydroFW"]):
+                        print(f"{folder}-{name} FromOW: {model["intIntoBuffOW"]} vs FromFW: {model["intIntoBuffFW"]}")
+
+                    used_layers = extract_non_null_layers(model, used_layers, file)
+
+                    if model["Region"] == "Northwest":
+                        water_layers = fix_hydro_layer(model)
+                        with open("./starter_script/util/hydro_data.txt", "a") as f:
+                            f.writelines(f"file: {folder}, model: {name}, layer(s): {water_layers}\n")
+
+                        print_hydro_attrs_to_file(model, Path("./starter_script/util/hydro_data.txt"))
 
                 list_attrs_by_link(species_info["input_layers"], linked_attrs)                
     
