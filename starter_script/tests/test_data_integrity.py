@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 import pytest
 import rasterio
-
 import script
 
 # The folder that script.py lives in. All paths in the config files
