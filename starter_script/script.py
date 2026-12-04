@@ -531,7 +531,7 @@ def yuma_bat_main() -> None:
 
 
 def kit_fox_main() -> None:
-    plot_species_habitat(Path("data/species/kit_fox/kit_fox.yaml"), "", Path("figures/kit_fox_habitat_map-updated2.png"))
+    plot_species_habitat(Path("data/species/kit_fox/kit_fox.yaml"), "", Path("figures/kit_fox_habitat_map.png"))
 
 
 def western_toad_main() -> None:

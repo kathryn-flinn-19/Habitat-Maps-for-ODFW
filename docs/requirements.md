@@ -45,7 +45,7 @@ These requirements use MoSCoW, and are listed in order of their importance to th
 - NFR-3 (Should: usability lends to accessibility, which is a major goal for this tool): zooming in, zooming out, or panning around the displayed map updates the map view appropriately within 1 second.
 
 ## Constraints
-- C-1 (assumed): the tool must not require the user to download more than 10 GB of data in order to use the tool.
+- C-1: the tool must not require the user to download more than 10 GB of data in order to use the tool.
 
 ## Success Metrics
 - Number of generated maps with incorrect intersections of their included layers: 0 (as confirmed by test suite).
@@ -64,5 +64,4 @@ These requirements use MoSCoW, and are listed in order of their importance to th
     - Because the tool itself only facilitates the generation and download of maps and deductive rulesets, there is no need to implement accounts for users; no user-specific data will persist between user sessions.
 
 ## Open Questions
-- How much data is acceptable for a user to be required to download? Owner: PM, confirms with Project Partner before tool development begins.
-- What types of data are acceptable for a user to be required to download, and what types of data must be stored by the tool? Owner: PM, confirms with Project Partner before tool development begins.
+None
