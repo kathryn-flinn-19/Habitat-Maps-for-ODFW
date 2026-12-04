@@ -7,7 +7,7 @@ An OSU CS Capstone project for the Oregon Department of Fish and Wildlife (ODFW)
 ## Project layout
 
 ```
-.github/workflows/ci.yml   CI (placeholder: checks out the repo only)
+.github/workflows/ci.yml   CI (checks out the repo and runs linting tests)
 docs/                      Requirements, design and risk register
 starter_script/
   script.py                The habitat map pipeline
@@ -25,11 +25,11 @@ starter_script/
 3. **Hydrography:** the cell is within the model's distance buffers from or into flowing water, open water or wet vegetation.
 4. **Range:** the cell is inside the species' known range polygon, when one is configured.
 
-It does this separately for the GAP Northwest and Southwest regions, merges them, and draws the map in the Albers equal-area projection (EPSG:5070).
+It does this for the GAP Northwest region and draws the map in the Albers equal-area projection (EPSG:5070) to project the latitude and longitude into planar coordinates.
 
 ## Quickstart
 
-From a clean clone to `figures/kit_fox_habitat_map-updated2.png`. Plan for the data downloads to take a while; they are large.
+From a clean clone to `figures/kit_fox_habitat_map.png`. Plan for the data downloads to take a while; they are large.
 
 ### 1. Clone the repository
 
@@ -42,52 +42,17 @@ cd Habitat-Maps-for-ODFW/starter_script
 
 Follow the [starter script setup guide](starter_script/README.md) to install conda and the dependencies (matplotlib, geopandas, rasterio). It also covers adding conda to your PATH on Windows.
 
-### 3. Download the GAP data
+### 3. Download the required data layers
 
-Download each dataset from USGS ScienceBase and unzip it so the folders below exist inside `starter_script/`:
+The data layers can be downloaded from [this Google Drive folder](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT). Note that, in the current starter script, only the elevation, Gap, and hydrology layers are referenced; however, the other layers will be incorporated into the script during Winter term.
 
-| Dataset | Download | Folder the script expects |
-|---------|----------|---------------------------|
-| GAP land cover, Northwest | [ScienceBase](https://www.sciencebase.gov/catalog/item/5540e2d7e4b0a658d79395db) | `data/gap_map/northwest/lcgap_nw` |
-| GAP land cover, Southwest | same page | `data/gap_map/southwest/lcgap_sw` |
-| Elevation, Northwest | [ScienceBase](https://www.sciencebase.gov/catalog/item/5540e111e4b0a658d79395d9) | `data/elevation/northwest/elev_nw` |
-| Elevation, Southwest | same page | `data/elevation/southwest/elev_sw` |
-| Hydrography, Northwest | [ScienceBase](https://www.sciencebase.gov/catalog/item/5540eb44e4b0a658d7939624) | `data/hydrography/GAPHydroData/nw` |
+After downloading the data, unzip it into your data folder such that your folder layout has `starter_script/data/hydro`, `starter_script/data/elevation`, etc.
 
 The kit fox habitat model, range, iNaturalist observations and US state boundaries are already in `data/`.
 
 Do not commit these downloads; they are too large for GitHub. Never commit data ODFW shares with the team that is not public, or paste it into AI tools; see [Contributing](CONTRIBUTING.md).
 
-### 4. Point the script at your data
-
-The data paths are set in the code. Replace the `C:/Users/super/...` paths with paths on your machine. Paths relative to `starter_script/` work, as long as you run the script from that folder.
-
-In `script.py`, class `RegionalDataLayers`:
-
-```python
-northwest: RegionPaths = RegionPaths(
-    gap_land_cover=Path("data/gap_map/northwest/lcgap_nw"),
-    elevation=Path("data/elevation/northwest/elev_nw"),
-    hydrography=Path("data/hydrography/GAPHydroData/nw"),
-)
-southwest: RegionPaths = RegionPaths(
-    gap_land_cover=Path("data/gap_map/southwest/lcgap_sw"),
-    elevation=Path("data/elevation/southwest/elev_sw"),
-)
-state_boundaries: Path = Path("data/boundaries/cb_2024_us_state_20m.shp")
-```
-
-In `data/species/kit_fox/kit_fox.yaml`:
-
-```yaml
-habitat_model: data/species/kit_fox/mKIFOx_CONUS_HabModel_2001v1.json
-species_range: data/species/kit_fox/mKIFOx_CONUS_Range_2001v1.shp
-inaturalist_observations: data/species/kit_fox/inaturalist/observations-758741.csv
-```
-
-Leave these edits out of your commits so other machines keep working.
-
-### 5. Run it
+### 4. Run it
 
 From `starter_script/`:
 
@@ -96,24 +61,20 @@ mkdir figures
 python script.py
 ```
 
-The script prints `Saved figures/kit_fox_habitat_map-updated2.png` when it finishes. Habitat cells are light blue and iNaturalist sightings are red dots.
+The script prints `Saved figures/kit_fox_habitat_map.png` when it finishes. Habitat cells are light blue and iNaturalist sightings are red dots.
 
 ## Adding a species
 
 1. Download the species' GAP habitat model (JSON) and range (shapefile) from ScienceBase into `data/species/<species>/`.
-2. Optionally export its sightings from iNaturalist as CSV with `latitude` and `longitude` columns.
-3. Write `data/species/<species>/<species>.yaml` with `habitat_model` (required), `species_range` and `inaturalist_observations` (both optional).
+2. Optionally download its iNaturalist observation data from ScienceBase into the same folder as specified in (1).
+3. Write `data/species/<species>/<species>.yaml` with `habitat_model` (required), `species_range` (required), and `inaturalist_observations` (optional).
 4. Add a function like `kit_fox_main()` in `script.py` that calls `plot_species_habitat` with that YAML, and call it from `main()`.
 
-The habitat model JSON must contain both a Northwest and a Southwest model. `yuma_bat_main()` and `western_toad_main()` are stubs; their config files do not exist yet.
-
-
+The habitat model JSON must contain a Northwest model. `yuma_bat_main()` and `western_toad_main()` are stubs; their config files do not exist yet.
 
 ## Known limitations
 
-- Data paths are hard-coded, so each machine must edit the code before running (see `docs/risks.md`, R-2).
 - There are no automated tests; CI only checks out the repo (R-3, R-7).
-- The Southwest region has no hydrography layer, so water rules are skipped there.
 - When a species' model sets no water buffers for a region, as the kit fox's Northwest model does, the hydrography layer marks every cell in that region as unsuitable, so the map shows no habitat there.
 - The map plots every iNaturalist observation, including ones not yet research grade.
 - The GAP models and land cover describe conditions around 2001.
@@ -128,8 +89,8 @@ The habitat model JSON must contain both a Northwest and a Southwest model. `yum
 
 ## Data sources
 
-- USGS Gap Analysis Project species habitat models, land cover, elevation and hydrography, via [ScienceBase](https://www.sciencebase.gov/).
-- U.S. Census Bureau cartographic boundary file `cb_2024_us_state_20m`.
+- USGS Gap Analysis Project species habitat models and data layers via [ScienceBase](https://www.sciencebase.gov/).
+- U.S. Census Bureau cartographic boundary file `cb_2024_us_state_20m`. 
 - Kit fox observations from [iNaturalist](https://www.inaturalist.org/), shared by their observers under the license on each record.
 
 ## Team

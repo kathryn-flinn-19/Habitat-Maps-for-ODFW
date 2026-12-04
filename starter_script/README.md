@@ -19,11 +19,12 @@
 - Call `conda install geopandas` to install geopandas.
     - Note: this should also install `pandas`.
 - Call `conda install rasterio` to install rasterio.
-- Troubleshooting: these commands may fail at first if you have not accepted the Anaconda terms of service. The error message will tell you what commands to run to accept the terms of service; simply copy and paste these into an Anaconda prompt, then restart your shell session.
+- Troubleshooting: these commands may fail at first if you have not accepted the Anaconda terms of service. The error message will tell you what commands to run to accept the terms of service; simply copy and paste these into an **Anaconda prompt**, then restart your shell session.
 
 ## Download and set up required data
 - [Download the USGS raster data layers, clipped to Oregon.](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT)
-- Unzip this file and put the contents into your `data` folder.
+- Unzip this file and put the contents into your `data` folder. Make sure that your folder layout has `data/gap_map`, `data/hydro`, etc.
 
 ## Running the script
 - Navigate to the `starter_script` folder before attempting to run it, as all data paths are relative to that folder.
+- Then, simply run `python script.py`

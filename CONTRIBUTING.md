@@ -11,7 +11,7 @@ cannot be resolved, the team should seek guidance from the professor or instruct
 ## Getting Started
 Repository access, development environment requirements, and setup instructions will be
 finalized once the team establishes access to the project repository.
-- Before contributing, team members should:
+Before contributing, team members should:
 - Obtain access to the project repository and required development tools.
 - Follow the setup instructions in the project README.
 - Configure any required environment variables or local settings.
@@ -20,40 +20,33 @@ Never commit passwords, API keys, access tokens, or other sensitive information 
 repository. Instructions for handling environment variables and secrets will be documented once
 the development environment is established.
 ## Branching & Workflow
-The team will use GitHub to manage code contributions and coordinate development. The exact
-branching strategy and default branch will be established once repository access is available.
-Our proposed general workflow is:
+The team will use GitHub to manage code contributions and coordinate development. 
+Our general workflow is:
 - Start by reviewing or receiving an assigned issue.
 - Create a separate branch for the issue or feature being worked on.
+    - Note: keep branches focused on a single issue or related set of changes.
 - Implement the changes and test them locally.
 - Commit the changes with descriptive commit messages.
 - Open a pull request for review.
 - Address reviewer feedback and ensure all required checks pass before merging.
-Avoid committing directly to the default branch unless the team explicitly agrees otherwise.
-Keep branches focused on a single issue or related set of changes.
+Do not commit directly to the default branch. All code must be reviewed before it may be merged into the default branch, so as to keep the codebase clean and functionally correct.
 ## Issues & Planning
-GitHub Issues will be used to track tasks, bugs, and feature requests, with additional planning
-coordinated through the team's agreed-upon tools.
+This repository's [Project Board](https://github.com/users/kathryn-flinn-19/projects/6) will be used to track tasks, bugs, and feature requests, with additional planning coordinated through the team's agreed-upon tools.
 Issues should include:
 - A clear title and description.
 - The problem being addressed or the intended outcome.
 - Relevant requirements and acceptance criteria.
 - Any useful supporting information, screenshots, or reproduction steps.
 - An assigned team member and priority when applicable.
-Team members should communicate about task progress and blockers through Discord. Work
-that affects project architecture, tooling, or other team members should be discussed with the
-group before implementation.
+Team members should communicate about task progress and blockers through Discord. Work that affects project architecture, tooling, or other team members should be discussed with the group before implementation.
 ## Commit Messages
-Commit messages should be concise and descriptive, explaining what changed. The team will
-establish a formal commit message convention once the repository is configured.
+Commit messages should be concise and descriptive, explaining what changed.
 ## Code Style, Linting & Formatting
 All code should follow the formatting and style conventions established by the project. Team
 members should check existing code and project configuration before introducing new patterns.
-The team will determine the required language-specific formatters, linters, and commands once
-the technology stack and repository configuration are confirmed.
+Code formatting is determined by the Ruff linter and formatter.
 Before submitting a pull request:
-- Format the changed code using the project's formatter.
-- Run the configured linter, if available.
+- Format and lint the changed code by calling `ruff check` in your local environment.
 - Resolve warnings and errors introduced by the changes.
 - Keep changes focused and avoid unrelated modifications.
 ## Testing

@@ -3,14 +3,13 @@
 
 ```
 Front-end and back-end language: Python
-Main front-end library for mapping and data manipulation: GeoPandas, Rasterio
-Front-end Frameworks: Have not made a final decision yet, but React, Python GUI, and Svelte are on the table
-Backend Libraries/APIs: Shapely, Pyproj, Pyogiro, NumPy, Pandas, Matplotlib, GDAL
+Front-end Frameworks: Svelte, d3
+Backend Libraries/APIs: Geopandas, Rasterio, Shapely, Pyproj, Pyogiro, NumPy, Pandas, Matplotlib, GDAL
 Deployment (Long-term): Locally hosted web app
+Data storage: Users will download the data layers from [this Google Drive folder](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT) and will store them locally in `starter_script/data`.
 ```
-**Database and data storage solutions are still being investigated and will be decided.**
 
-Deployment (Fall term): Per the recommendation and agreement with our Project Partner, Logan Sizemore, we do not plan on having a deployed application this term and will instead focus our energy on the design process and architecture.
+Deployment (Fall term): Per the recommendation and agreement with our Project Partner, Logan Sizemore, we do not plan on having a deployed application this term and will instead focus our energy on the design process and architecture. The "Walking Skeleton" is the final product of this term, and will include a simple frontend that displays a map of Oregon with HUCs that can be selected and de-selected.
 
 ## User Context Diagram 1
 
