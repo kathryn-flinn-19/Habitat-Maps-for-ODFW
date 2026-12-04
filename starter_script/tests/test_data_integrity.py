@@ -160,7 +160,7 @@ def _grid(height, width):
     )
 
 def _rmap(values, mask=False):
-    #Build a RasterMap from a 2-D list; 'mask' may be false or a 2-D list.
+    # Build a RasterMap from a 2-D list; 'mask' may be false or a 2-D list.
     data = np.ma.array(np.array(values, dtype=np.uint8), mask=mask)
     return script.RasterMap(data=data, grid=_grid(len(values), len(values[0])))
 
@@ -177,23 +177,26 @@ def test_combine_is_logical_and():
 
 
 def test_combine_mask_is_union_of_masks():
- # A cell is "unknown" in the combined map if it is unknown in ANY layer.
+    # A cell is "unknown" in the combined map if it is unknown in ANY layer.
     a = _rmap([[1, 1], [1, 1]], mask=[[True, True], [False, False]])
-    b = _rmap([[1, 1], [1, 1]], mask=[[True, False], [False, False]])
+    b = _rmap([[1, 1], [1, 1]], mask=[[True, False], [True, False]])
     out = script.combine_candidate_maps(a, b)
     assert np.array_equal(
         np.ma.getmaskarray(out.data),
-        np.array([[True, True], [False, False]]),
+        np.array([[True, True], [True, False]]),
     )
 
 
 def test_combine_rejects_mismatched_grids():
-    with pytest.raises(ValueError):
-        script.combine_candidate_maps(
-            _rmap([[1, 1], [1, 1]]),
-            _rmap([[1, 1, 1], [1, 1, 1], [1, 1, 1]]),
-        )
-
+    a = _rmap(([1, 1,], [1, 1]))
+    shifted = script.GridSpec(
+        height=2,
+        width=2,
+        bounds=rasterio.coords.BoundingBox(10.0, 10.0, 12.0, 12.0),
+    )
+    b = script.RasterMap(data=a.data.copy(), grid=shifted)
+    with pytest.raises(ValueError, match="same grid"):
+        script.combine_candidate_maps(a, b)
 
 def test_combine_requires_at_least_one_map():
     with pytest.raises(ValueError):
