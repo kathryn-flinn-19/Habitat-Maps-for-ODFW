@@ -26,6 +26,10 @@ figures/
 HUC/
 data/
 
+# frontend artifacts
+node_modules/
+.svelte-kit
+
 # C extensions
 *.so
 
