@@ -243,8 +243,7 @@ def elevation_map(habitat: Habitat, paths: DataLayers, grid: GridSpec) -> Raster
     create a raster map out of our hydrography data, if we have it
 """
 def hydrography_map(habitat: Habitat, paths: DataLayers, grid: GridSpec) -> RasterMap:
-    # if no hydrography data is provided, just use our gap land cover data
-    # if no hydrography data or requirements are provided, use a neutral layer
+    # if no hydrography data or requirements are provided, just use our gap land cover data
     if (paths.hydrography is None or all(value is None for value in (
         habitat.from_buff_fw, habitat.into_buff_fw,
         habitat.from_buff_ow, habitat.into_buff_ow,
