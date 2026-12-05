@@ -244,7 +244,12 @@ def elevation_map(habitat: Habitat, paths: DataLayers, grid: GridSpec) -> Raster
 """
 def hydrography_map(habitat: Habitat, paths: DataLayers, grid: GridSpec) -> RasterMap:
     # if no hydrography data is provided, just use our gap land cover data
-    if paths.hydrography is None:
+    # if no hydrography data or requirements are provided, use a neutral layer
+    if (paths.hydrography is None or all(value is None for value in (
+        habitat.from_buff_fw, habitat.into_buff_fw,
+        habitat.from_buff_ow, habitat.into_buff_ow,
+        habitat.from_buff_wv, habitat.into_buff_wv
+    ))):
         region = read_raster(paths.gap_land_cover, grid)
         return RasterMap(
             np.ma.array(
