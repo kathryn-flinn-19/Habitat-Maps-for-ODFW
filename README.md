@@ -48,7 +48,7 @@ The data layers can be downloaded from [this Google Drive folder](https://drive.
 
 After downloading the data, unzip it into your data folder such that your folder layout has `starter_script/data/hydro`, `starter_script/data/elevation`, etc.
 
-The kit fox habitat model, range, iNaturalist observations and US state boundaries are already in `data/`.
+The kit fox habitat model, range, iNaturalist observations and US state boundaries are already in `data/species/kit_fox`.
 
 Do not commit these downloads; they are too large for GitHub. Never commit data ODFW shares with the team that is not public, or paste it into AI tools; see [Contributing](CONTRIBUTING.md).
 
@@ -74,8 +74,7 @@ The habitat model JSON must contain a Northwest model. `yuma_bat_main()` and `we
 
 ## Known limitations
 
-- There are no automated tests; CI only checks out the repo (R-3, R-7).
-- When a species' model sets no water buffers for a region, as the kit fox's Northwest model does, the hydrography layer marks every cell in that region as unsuitable, so the map shows no habitat there.
+- The CI does not run our test suite yet, meaning developers are required to manually run it before opening PRs. (R-7).
 - The map plots every iNaturalist observation, including ones not yet research grade.
 - The GAP models and land cover describe conditions around 2001.
 - Output is a PNG image only.
@@ -89,9 +88,9 @@ The habitat model JSON must contain a Northwest model. `yuma_bat_main()` and `we
 
 ## Data sources
 
-- USGS Gap Analysis Project species habitat models and data layers via [ScienceBase](https://www.sciencebase.gov/).
-- U.S. Census Bureau cartographic boundary file `cb_2024_us_state_20m`. 
-- Kit fox observations from [iNaturalist](https://www.inaturalist.org/), shared by their observers under the license on each record.
+- USGS Gap Analysis Project species habitat models, species observation data, and data layers were taken from [ScienceBase](https://www.sciencebase.gov/), though the clipped data can be found in [this drive](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT).
+- U.S. Census Bureau cartographic boundary file `oregon.shp`; recall that this can also be found in the above drive. 
+- Kit fox observations on ScienceBase originate from [iNaturalist](https://www.inaturalist.org/), shared by their observers under the license on each record.
 
 ## Team
 
