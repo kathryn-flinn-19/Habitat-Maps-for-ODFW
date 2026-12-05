@@ -116,7 +116,9 @@ def extract_hydro_layers(d: dict):
         "All Types": "s0",
         "Freshwater Only": "s1",
         "Brackish Only": "s2",
-        "Brackish Water Only": "s2"
+        "Brackish Water Only": "s2",
+        "Brackish/Saltwater Only": "s2",
+        "Marine Only": "s2"
     }
 
     velocity = {
