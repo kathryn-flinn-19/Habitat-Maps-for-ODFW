@@ -294,7 +294,7 @@ def main():
 
         file.writelines(f'{i+1}: {used_layers[i]}\n' for i in range(len(used_layers)))
 
-        file.write("\nlinked attrs:\n")
+        file.write("linked attrs:\n")
         file.writelines(f'{key}: {val}\n' for key, val in linked_attrs.items())
 
         file.write("\nTotal species and models:\n")
