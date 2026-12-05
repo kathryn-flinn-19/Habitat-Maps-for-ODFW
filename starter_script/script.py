@@ -82,7 +82,7 @@ class DataLayers:
     gap_land_cover=Path("data/gap_map/lcgap_nw.tif")
     elevation=Path("data/elevation/elev_nw_oregon.tif")
     hydrography=Path("data/hydro")
-    state_boundaries= Path("data/boundaries/cb_2024_us_state_20m.shp")
+    state_boundaries= Path("data/boundaries/oregon.shp")
 
 """
     parses a given yaml file to return the values it included for habitat_model,
