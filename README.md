@@ -89,6 +89,23 @@ npm run dev
 ```
 From there, ctrl + click on the localhost link provided in the terminal
 
+## Front End
+
+As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
+
+`npm i or npm install`
+or
+` npm install svelte`
+` npm install D3`
+
+To launch the front end run the following commands:
+
+```bash
+cd Habitat-Maps-for-ODFW/starter_script/frontend
+npm run dev
+```
+From there, ctrl + click on the localhost link provided in the terminal
+
 ## Known limitations
 
 - The CI does not run our test suite yet, meaning developers are required to manually run it before opening PRs. (R-7).
