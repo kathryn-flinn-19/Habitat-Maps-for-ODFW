@@ -367,7 +367,7 @@ def combine_candidate_maps(*candidate_maps: RasterMap) -> RasterMap:
         first.validate_compatible(other)
 
     # masking any invalid data entries across all the layers
-    combined_mask = np.ma.getmaskarray(first.data)
+    combined_mask = np.ma.getmaskarray(first.data).copy()
     combined = first.data.filled(0).astype(bool)
     for other in candidate_maps[1:]:
         combined_mask |= np.ma.getmaskarray(other.data)
@@ -533,16 +533,14 @@ def yuma_bat_main() -> None:
 def kit_fox_main() -> None:
     plot_species_habitat(Path("data/species/kit_fox/kit_fox.yaml"), "", Path("figures/kit_fox_habitat_map-updated2.png"))
 
-
 def western_toad_main() -> None:
-    plot_species_habitat(Path("species/western_toad.yaml"), "", Path("figures/western_toad_habitat_map.png"))
-
+    plot_species_habitat(Path("data/species/western_toad/western_toad.yaml"), "", Path("figures/western_toad_habitat_map.png"))
 
 def main() -> None:
     #yuma_bat_main()
     kit_fox_main()
+    western_toad_main()
 
 
 if __name__ == "__main__":
     main()
-
