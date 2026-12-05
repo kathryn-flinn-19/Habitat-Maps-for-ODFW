@@ -106,7 +106,8 @@ def extract_non_null_layers(d: dict, running_list: list, file: str):
     - null salinity indicates all salinities
     - null velocity indicates all velocities
     - velocity only applies to flowing water
-    - fast flowing water uses n1, otherwise n0 is used
+    - fast flowing water uses n1 (because no n0 exists)
+    - ^^ otherwise n0 is used <- need more info on n if we can find it!
 """
 def extract_hydro_layers(d: dict):
     layers = set()
@@ -177,7 +178,7 @@ def main():
 
     linked_attrs: dict[str, list] = {}
 
-    # attributes associated with each data layer
+    # attributes associated with each data layer (based on input_layer dictionary)
     layer_attrs = {
         "GAP Land Cover": [
             "PrimEcoSys", "AuxEcoSys"
