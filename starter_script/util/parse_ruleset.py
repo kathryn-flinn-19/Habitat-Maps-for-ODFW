@@ -33,6 +33,29 @@ from pathlib import Path
     models for that species use it.
 """
 
+HYDRO_LAYERS = [
+    "s0t1v0n0",
+    "s0t1v0n1",
+    "s0t1v1n1",
+    "s0t1v2n0",
+    "s0t1v2n1",
+    "s0t2v0n0",
+    "s0t2v0n1",
+    "s0t3v0n0",
+    "s1t1v0n0",
+    "s1t1v0n1",
+    "s1t1v1n1",
+    "s1t1v2n0",
+    "s1t1v2n1",
+    "s1t2v0n0",
+    "s1t2v0n1",
+    "s1t3v0n0",
+    "s2t1v0n0",
+    "s2t1v0n1",
+    "s2t2v0n0",
+    "s2t2v0n1",
+    "s2t3v0n0"
+]
 
 """
     finds the attributes associated with each data layer link.
@@ -106,8 +129,7 @@ def extract_non_null_layers(d: dict, running_list: list, file: str):
     - null salinity indicates all salinities
     - null velocity indicates all velocities
     - velocity only applies to flowing water
-    - fast flowing water uses n1 (because no n0 exists)
-    - ^^ otherwise n0 is used <- need more info on n if we can find it!
+    - both n0 and n1 are included for now
 """
 def extract_hydro_layers(d: dict):
     layers = set()
@@ -137,14 +159,16 @@ def extract_hydro_layers(d: dict):
 
     if d.get("ysnHydroFW"):
         v = velocity[d.get("strStreamVel")]
-        n = "n1" if v == "v1" else "n0"
-        layers.add(s + "t1" + v + n)
+        layers.update(layer for layer in HYDRO_LAYERS
+                      if layer.startswith(s + "t1" + v))
 
     if d.get("ysnHydroOW"):
-        layers.add(s + "t2v0n0")
+        layers.update(layer for layer in HYDRO_LAYERS
+                      if layer.startswith(s + "t2v0"))
 
     if d.get("ysnHydroWV"):
-        layers.add(s + "t3v0n0")
+        layers.update(layer for layer in HYDRO_LAYERS
+                      if layer.startswith(s + "t3v0"))
 
     return layers
 
@@ -214,29 +238,7 @@ def main():
     attr_counts = {}
     layer_counts = dict.fromkeys(layer_attrs, 0)
 
-    hydro_counts = dict.fromkeys([
-        "s0t1v0n0",
-        "s0t1v0n1",
-        "s0t1v1n1",
-        "s0t1v2n0",
-        "s0t1v2n1",
-        "s0t2v0n0",
-        "s0t2v0n1",
-        "s0t3v0n0",
-        "s1t1v0n0",
-        "s1t1v0n1",
-        "s1t1v1n1",
-        "s1t1v2n0",
-        "s1t1v2n1",
-        "s1t2v0n0",
-        "s1t2v0n1",
-        "s1t3v0n0",
-        "s2t1v0n0",
-        "s2t1v0n1",
-        "s2t2v0n0",
-        "s2t2v0n1",
-        "s2t3v0n0"
-    ], 0)
+    hydro_counts = dict.fromkeys(HYDRO_LAYERS, 0)
 
     total_species = 0
     total_models = 0
