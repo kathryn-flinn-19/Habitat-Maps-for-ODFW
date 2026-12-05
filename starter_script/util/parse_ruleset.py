@@ -257,7 +257,7 @@ def main():
                 with open(Path("./starter_script/data/species/" + folder + "/" + file), "r") as f:
                     species_info = json.load(f)
 
-                for name, m in species_info["models"].items():
+                for m in species_info["models"].values():
                     # only consider northwest models
                     if m.get("Region") != "Northwest":
                         continue
