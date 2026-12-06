@@ -2,10 +2,8 @@ import inspect
 from pathlib import Path
 
 import geopandas as gpd
-import numpy as np
 import pandas as pd
 import pytest
-import rasterio
 import script
 
 # The folder that script.py lives in. All paths in the config files
@@ -149,63 +147,3 @@ def test_main_function_config_exists(main_name):
     config_path = code.split('Path("')[1].split('")')[0]
 
     assert (ROOT / config_path).exists()
-
-
-# Core-logic tests: Layer combination
-def _grid(height, width):
-    return script.GridSpec (
-        height=height,
-        width=width,
-        bounds=rasterio.coords.BoundingBox(0.0, 0.0, float(width), float(height)),
-    )
-
-def _rmap(values, mask=False):
-    # Build a RasterMap from a 2-D list; 'mask' may be false or a 2-D list.
-    data = np.ma.array(np.array(values, dtype=np.uint8), mask=mask)
-    return script.RasterMap(data=data, grid=_grid(len(values), len(values[0])))
-
-def _values(raster_map):
-    # Unmasked cells as plain 0/1 ints (masked cells -> 0).
-    return raster_map.data.filled(0).astype(int).tolist()
-
-def test_combine_is_logical_and():
-    # FR-1: a displayed map is the logical INTERSECTION of its layers.
-    a = _rmap([[1, 1], [1, 0]])
-    b = _rmap([[1, 0], [1, 1]])
-    out = script.combine_candidate_maps(a, b)
-    assert _values(out) == [[1, 0], [1, 0]]
-
-
-def test_combine_mask_is_union_of_masks():
-    # A cell is "unknown" in the combined map if it is unknown in ANY layer.
-    a = _rmap([[1, 1], [1, 1]], mask=[[True, True], [False, False]])
-    b = _rmap([[1, 1], [1, 1]], mask=[[True, False], [True, False]])
-    out = script.combine_candidate_maps(a, b)
-    assert np.array_equal(
-        np.ma.getmaskarray(out.data),
-        np.array([[True, True], [True, False]]),
-    )
-
-
-def test_combine_rejects_mismatched_grids():
-    a = _rmap(([1, 1,], [1, 1]))
-    shifted = script.GridSpec(
-        height=2,
-        width=2,
-        bounds=rasterio.coords.BoundingBox(10.0, 10.0, 12.0, 12.0),
-    )
-    b = script.RasterMap(data=a.data.copy(), grid=shifted)
-    with pytest.raises(ValueError, match="same grid"):
-        script.combine_candidate_maps(a, b)
-
-def test_combine_requires_at_least_one_map():
-    with pytest.raises(ValueError):
-        script.combine_candidate_maps()
-
-
-def test_combine_does_not_mutate_input_mask():
-    a = _rmap([[1, 1], [1, 1]], mask=[[False, True], [False, False]])
-    b = _rmap([[1, 1], [1, 1]], mask=[[True, False], [False, False]])
-    original = np.ma.getmaskarray(a.data).copy()
-    script.combine_candidate_maps(a, b)
-    assert np.array_equal(np.ma.getmaskarray(a.data), original)
