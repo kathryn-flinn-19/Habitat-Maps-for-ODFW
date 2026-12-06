@@ -2,18 +2,26 @@
 
 An OSU CS Capstone project for the Oregon Department of Fish and Wildlife (ODFW). The goal is an accessible tool that lets wildlife experts view and edit species range and habitat maps, built from existing USGS maps and from machine-learning approaches, and that is easy to download, run and use.
 
-**Status:** design phase (fall 2026). The team is choosing the application's stack; see [Risks](docs/risks.md), R-1. What runs today is the starter script provided by ODFW, which the team has annotated: it turns a USGS Gap Analysis Project (GAP) species habitat model into a habitat map, using three of the project's eleven planned data sources. It runs for one species, the kit fox, and saves a PNG.
+**Status:** design phase (fall 2026). The team has choseb the application's stack; see [Design](docs/design.md). What runs today is the starter script, which the team has annotated: it turns a USGS Gap Analysis Project (GAP) species habitat model into a habitat map, using three of the project's eleven planned data sources. It can run for two species, the kit fox, and the western toad, and saves a PNG for each species' habitat map.
 
 ## Project layout
 
 ```
-.github/workflows/ci.yml   CI (checks out the repo and runs linting tests)
+.github/workflows/ci.yml   CI (checks out the repo and runs linter and map layer logic tests)
 docs/                      Requirements, design and risk register
 starter_script/
   script.py                The habitat map pipeline
   README.md                Detailed Windows/conda setup notes
-  data/boundaries/         US state boundaries (Census, 2024)
-  data/species/kit_fox/    GAP habitat model, range and iNaturalist sightings
+  util/
+    parse_ruleset.py       Parses species deductive ruleset JSONs for use in analysis
+  frontend/                Provides walking skeleton's HUC selection UI
+    src/                   Frontend code
+      lib/                 Importable elements
+        assets/            
+      routes/              App pages and layouts
+        +layout.svelte     Layout to apply to the entire app
+        +page.svelte       Main landing page for the app
+    static/                Contains GeoJSON for HUC selection
 ```
 
 ## How the starter script works
@@ -46,9 +54,7 @@ Follow the [starter script setup guide](starter_script/README.md) to install con
 
 The data layers can be downloaded from [this Google Drive folder](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT). Note that, in the current starter script, only the elevation, Gap, and hydrology layers are referenced; however, the other layers will be incorporated into the script during Winter term.
 
-After downloading the data, unzip it into your data folder such that your folder layout has `starter_script/data/hydro`, `starter_script/data/elevation`, etc.
-
-The kit fox habitat model, range, iNaturalist observations and US state boundaries are already in `data/species/kit_fox`.
+After downloading the data, unzip it into your `starter_script` folder such that your folder layout has `starter_script/data/hydro`, `starter_script/data/elevation`, etc.
 
 Do not commit these downloads; they are too large for GitHub. Never commit data ODFW shares with the team that is not public, or paste it into AI tools; see [Contributing](CONTRIBUTING.md).
 
@@ -91,7 +97,6 @@ From there, ctrl + click on the localhost link provided in the terminal
 
 ## Known limitations
 
-- The CI does not run our test suite yet, meaning developers are required to manually run it before opening PRs. (R-7).
 - The map plots every iNaturalist observation, including ones not yet research grade.
 - The GAP models and land cover describe conditions around 2001.
 - Output is a PNG image only.
@@ -107,7 +112,7 @@ From there, ctrl + click on the localhost link provided in the terminal
 
 - USGS Gap Analysis Project species habitat models, species observation data, and data layers were taken from [ScienceBase](https://www.sciencebase.gov/), though the clipped data can be found in [this drive](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT).
 - U.S. Census Bureau cartographic boundary file `oregon.shp`; recall that this can also be found in the above drive. 
-- Kit fox observations on ScienceBase originate from [iNaturalist](https://www.inaturalist.org/), shared by their observers under the license on each record.
+- All species observation data on ScienceBase originate from [iNaturalist](https://www.inaturalist.org/), shared by their observers under the license on each record.
 
 ## Team
 
