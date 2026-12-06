@@ -21,11 +21,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Ruff
-        run: pip install ruff
+      - name: Install script and test dependencies
+        run: pip install -r starter_script/tests/requirements-dev.txt
 
       - name: Run Ruff lint
         run: ruff check .
 
       - name: Check Python syntax
         run: python -m compileall -q .
+      
+      - name: Run tests on script functions
+        run: python -m pytest starter_script/tests/test_script_functionality.py -v
