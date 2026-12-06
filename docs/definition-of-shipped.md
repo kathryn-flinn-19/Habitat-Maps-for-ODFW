@@ -15,8 +15,8 @@ Our intended outcome is to deliver a functional application that has been tested
 | Metric | Target | How measured / instrumented | Instrumentation live by |
 | --- | --- | --- | --- |
 | Accuracy of generated habitat maps | 0 incorrect intersections of included data layers across the test suite | Automated tests integrated into GitHub Actions will compare generated map data against expected results. Selected maps will also be compared against existing USGS habitat maps. | Winter Week 3 |
-| Successful completion of core user tasks | 100% of defined core tasks completed without instruction outside the provided documentation | During real-user testing sessions, team members will record task completion, errors, and whether additional assistance was required. Tasks will include generating maps, editing range maps, and editing and exporting rulesets. | Before winter real-user sessions |
-| Amount of data required to use the application | Less than 10 GB | Measure the total size of required data downloads and verify during installation testing that no additional required datasets cause the application to exceed this limit. | Winter Week 3 |
+| Successful completion of user tasks | 100% of defined tasks completed without instruction outside the provided documentation | During user acceptance testing sessions, team members will record task completion, errors, and whether additional assistance was required. Tasks will include generating maps, editing range maps, and editing and exporting maps. | Before winter user acceptance sessions |
+| Amount of data required to use the application | Less than 10 GB | Measure the total size of required data downloads and verify that the application does not exceed this limit. | Winter Week 3 |
 
 ## 3. Prerequisites and Lead Times
 
