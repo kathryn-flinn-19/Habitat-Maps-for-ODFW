@@ -14,15 +14,23 @@ Deployment (Fall term): Per the recommendation and agreement with our Project Pa
 ## User Context Diagram 1
 
 <picture>
- <source media="(prefers-color-scheme: dark)" srcset="./diagrams/Content%20Diagram%201.svg">
- <source media="(prefers-color-scheme: light)" srcset="./diagrams/Content%20Diagram%201.svg">
- <img alt="Diagram detailing the basic parts of the Habitat Map app" src="./diagrams/Content%20Diagram%201.svg">
+ <source media="(prefers-color-scheme: dark)" srcset="./diagrams/User1.svg">
+ <source media="(prefers-color-scheme: light)" srcset="./diagrams/User1.svg">
+ <img alt="Diagram detailing the basic parts of the Habitat Map app" src="./diagrams/User1.svg">
 </picture>
 
 ## User Context Diagram 2
 
 <picture>
- <source media="(prefers-color-scheme: dark)" srcset="./diagrams/Content%20Diagram%202.drawio.svg">
- <source media="(prefers-color-scheme: light)" srcset="./diagrams/Content%20Diagram%202.drawio.svg">
- <img alt="Diagram detailing the front end, back end, and data storage of the Habitat Map app" src="./diagrams/Content%20Diagram%202.drawio.svg">
+ <source media="(prefers-color-scheme: dark)" srcset="./diagrams/User2.svg">
+ <source media="(prefers-color-scheme: light)" srcset="./diagrams/User2.svg">
+ <img alt="Diagram detailing the front end, back end, and data storage of the Habitat Map app" src="./diagrams/User2.svg">
+</picture>
+
+
+## Backend Context Diagram
+<picture>
+ <source media="(prefers-color-scheme: dark)" srcset="./diagrams/Backend.svg">
+ <source media="(prefers-color-scheme: light)" srcset="./diagrams/Backend.svg">
+ <img alt="Diagram going into the technical details of the backend based on how our starter script works" src="./diagrams/Backend.svg">
 </picture>
