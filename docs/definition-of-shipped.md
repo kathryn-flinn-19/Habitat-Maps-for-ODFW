@@ -1,6 +1,6 @@
 # Definition of Shipped: Habitat Maps for ODFW
 
-**Team:** Julia Feldhousen, Adison Daegett, Kathryn Flinn, Jae Grunwald | **Project partner:** Logan Sizemore, Oregon Department of Fish and Wildlife (ODFW) | **Version:** 1.0 (Draft) | **Date:** December 6, 2026
+**Team:** Julia Feldhousen, Adison Daegett, Kathryn Flinn, Jae Grunwald | **Project partner:** Logan Sizemore, Oregon Department of Fish and Wildlife (ODFW) | **Version:** Draft | **Date:** December 6, 2026
 
 ## 1. What Shipped Means Here
 
