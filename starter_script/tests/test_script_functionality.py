@@ -3,6 +3,7 @@ import pytest
 import rasterio
 import script
 
+
 # Core-logic tests: Layer combination
 def _grid(height, width):
     return script.GridSpec (
