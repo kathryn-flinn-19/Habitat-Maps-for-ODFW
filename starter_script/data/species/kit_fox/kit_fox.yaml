@@ -1,3 +1,0 @@
-habitat_model: data/species/kit_fox/mKIFOx_CONUS_HabModel_2001v1.json
-species_range: data/species/kit_fox/mKIFOx_CONUS_Range_2001v1.shp
-inaturalist_observations: data/species/kit_fox/inaturalist/observations-758741.csv

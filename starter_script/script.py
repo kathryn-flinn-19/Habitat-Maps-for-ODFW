@@ -82,7 +82,7 @@ class DataLayers:
     gap_land_cover=Path("data/gap_map/lcgap_nw.tif")
     elevation=Path("data/elevation/elev_nw_oregon.tif")
     hydrography=Path("data/hydro")
-    state_boundaries= Path("data/boundaries/cb_2024_us_state_20m.shp")
+    state_boundaries= Path("data/boundaries/oregon.shp")
 
 """
     parses a given yaml file to return the values it included for habitat_model,
@@ -243,8 +243,12 @@ def elevation_map(habitat: Habitat, paths: DataLayers, grid: GridSpec) -> Raster
     create a raster map out of our hydrography data, if we have it
 """
 def hydrography_map(habitat: Habitat, paths: DataLayers, grid: GridSpec) -> RasterMap:
-    # if no hydrography data is provided, just use our gap land cover data
-    if paths.hydrography is None:
+    # if no hydrography data or requirements are provided, just use our gap land cover data
+    if (paths.hydrography is None or all(value is None for value in (
+        habitat.from_buff_fw, habitat.into_buff_fw,
+        habitat.from_buff_ow, habitat.into_buff_ow,
+        habitat.from_buff_wv, habitat.into_buff_wv
+    ))):
         region = read_raster(paths.gap_land_cover, grid)
         return RasterMap(
             np.ma.array(
