@@ -23,17 +23,15 @@
 |------------|-----|------|-------|
 | What staff can install | R-5 | ODFW partner / IT | Start by 11/4 meeting |
 | Partner-data storage; repo stays public? | R-6 | ODFW partner | Before any partner data is shared |
-| Biologist review of first kit fox map | R-3 | ODFW partner | Start by 11/18 |
 | Repository license | Handoff | ODFW partner, course IP terms | Start by 11/18 |
-| Approval of any scope change | R-4 | Instructional team | Only if scope changes |
 
 When something is asked, replace the start-by date with who asked and when.
 
 ## Closed
 
-- **R-1 Undecided or heavy stack:** As of Sprint 4, tech stack decisions have been made for the frontend (Svelte), backend (Python), and data storage (user downloads; i.e., no remote database). These selections were made so that the tool can be as lightweight as possible.
+- **R-1 Undecided or heavy stack:** As of Sprint 4, tech stack decisions have been made for the frontend (Svelte), backend (Python), and data storage (user downloads; i.e., no remote database). These selections were made so that the tool can be as lightweight as possible. The current stack can be viewed in [design.md](design.md).
 - **R-2 Hard-coded data paths:** fixed in commit [8628de8](https://github.com/kathryn-flinn-19/-Habitat-Maps-for-ODFW/commit/8628de85f0df330f19a436c790d5391d3d1cd63b), which was merged into `main` on 11/30.
-- **R-3 No testing suite:** fixed in commit [b327381](https://github.com/kathryn-flinn-19/Habitat-Maps-for-ODFW/pull/59/changes/b327381cbe7bb475427af81198c0f94412586424).
+- **R-3 No testing suite:** fixed in the [following PR](https://github.com/kathryn-flinn-19/Habitat-Maps-for-ODFW/pull/59), merged into main on 12/5.
 - **R-4 Unconfirmed scope:** Scope was confirmed with Project Partner during 11/4 meeting, and the updated requirements.md doc was [merged into main on 11/8](https://github.com/kathryn-flinn-19/Habitat-Maps-for-ODFW/pull/24).
 - **R-7 CI tests:** Tests specific to the script's logic were configured to automatically run through the CI on PRs in [this PR](https://github.com/kathryn-flinn-19/Habitat-Maps-for-ODFW/pull/65), merged on 12/6.
 - **R-9 Manual data downloads:** As of 11/24, all required data layers can be downloaded in one go from [this zip file](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT). The only set-up required is unzipping the folder in the right place.
@@ -41,4 +39,4 @@ When something is asked, replace the start-by date with who asked and when.
 - **R-14 Southwest region generation:** The script has been updated to only generate maps for Oregon. These changes were [merged into main on 11/24](https://github.com/kathryn-flinn-19/Habitat-Maps-for-ODFW/pull/30).
 - **R-15 Repository access:** settled at the 10/14 partner meeting.
 - **R-16 Only one person could make a map:** everyone ran the script in Sprint 1.
-- **R-17 No branch protection on `main`:** enabled 10/30; PRs now need 2 approvals.
+- **R-17 No branch protection on main:** enabled 10/30; PRs now need 2 approvals.
