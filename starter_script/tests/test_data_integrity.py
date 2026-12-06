@@ -6,6 +6,11 @@ import pandas as pd
 import pytest
 import script
 
+"""
+    These tests check whether species data is correct, and whether species with 
+    map generation functions in the script have valid species data to support them.
+"""
+
 # The folder that script.py lives in. All paths in the config files
 # are relative to this folder.
 ROOT = Path(script.__file__).parent
@@ -32,13 +37,13 @@ def load_species_paths(species_dir):
 # ==================================================================
 # Tests that run once for EACH species folder
 # ==================================================================
-
+# make sure the species' config yaml file exists
 @pytest.mark.parametrize("species_dir", SPECIES_DIRS, ids=SPECIES_IDS)
 def test_config_file_exists(species_dir):
     yaml_file = species_dir / (species_dir.name + ".yaml")
     assert yaml_file.exists()
 
-
+# make sure species yaml's data paths link to files that exist
 @pytest.mark.parametrize("species_dir", SPECIES_DIRS, ids=SPECIES_IDS)
 def test_referenced_files_exist(species_dir):
     paths = load_species_paths(species_dir)
@@ -51,7 +56,8 @@ def test_referenced_files_exist(species_dir):
     if paths.inaturalist_observations is not None:
         assert (ROOT / paths.inaturalist_observations).exists()
 
-
+# basic checks to make sure a habitat model in a deductive ruleset JSON is
+# valid; i.e., elevation range is valid, primary ecosystem list is not empty, etc.
 @pytest.mark.parametrize("species_dir", SPECIES_DIRS, ids=SPECIES_IDS)
 def test_habitat_model_is_valid(species_dir):
     paths = load_species_paths(species_dir)
