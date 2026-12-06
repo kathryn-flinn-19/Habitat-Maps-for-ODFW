@@ -22,9 +22,9 @@ Our intended outcome is to deliver a functional application that has been tested
 
 | Prerequisite | Estimated lead time | Owner | Start by | Status |
 | --- | --- | --- | --- | --- |
-| Recruitment of external experts to review and validate habitat models | 4–6 weeks | Project team and project partner | December 2026 | Not started |
-| Complete and finalize the list of desired supported species | 1–2 weeks | Project partner | December 2026 | In progress |
-| Project partner agreement on the Definition of Shipped | 1–2 weeks | Project team and project partner | December 2026 | Pending approval |
+| Recruitment of external experts to review and validate habitat models | 4–6 weeks | Project team and project partner | Febuary 2026 | Not started |
+| Complete and finalize the list of desired supported species (if anymore beyond ODFW SOGC) | 1–2 weeks | Project partner | January 2026 | In progress |
+| Project partner agreement on the Definition of Shipped | 1–2 weeks | Project team and project partner | January 2026 | Pending approval |
 
 ## 4. User Access Plan
 
