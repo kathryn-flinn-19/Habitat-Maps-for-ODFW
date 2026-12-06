@@ -2,12 +2,14 @@
 This guide explains how to set up the project, contribute code, test changes, review pull requests,
 and release updates. All contributions should follow the team's Definition of Done and project
 standards.
+
 ## Code of Conduct
 All team members are expected to treat one another respectfully, listen to different perspectives,
 and allow everyone the opportunity to contribute. Disagreements should be handled
 constructively and in good faith.
 If a conflict arises, team members should first attempt to discuss the issue privately. If the issue
 cannot be resolved, the team should seek guidance from the professor or instructional team.
+
 ## Getting Started
 Repository access, development environment requirements, and setup instructions will be
 finalized once the team establishes access to the project repository.
@@ -19,6 +21,7 @@ Before contributing, team members should:
 Never commit passwords, API keys, access tokens, or other sensitive information to the
 repository. Instructions for handling environment variables and secrets will be documented once
 the development environment is established.
+
 ## Branching & Workflow
 The team will use GitHub to manage code contributions and coordinate development. 
 Our general workflow is:
@@ -30,6 +33,7 @@ Our general workflow is:
 - Open a pull request for review.
 - Address reviewer feedback and ensure all required checks pass before merging.
 Do not commit directly to the default branch. All code must be reviewed before it may be merged into the default branch, so as to keep the codebase clean and functionally correct.
+
 ## Issues & Planning
 This repository's [Project Board](https://github.com/users/kathryn-flinn-19/projects/6) will be used to track tasks, bugs, and feature requests, with additional planning coordinated through the team's agreed-upon tools.
 Issues should include:
@@ -39,8 +43,10 @@ Issues should include:
 - Any useful supporting information, screenshots, or reproduction steps.
 - An assigned team member and priority when applicable.
 Team members should communicate about task progress and blockers through Discord. Work that affects project architecture, tooling, or other team members should be discussed with the group before implementation.
+
 ## Commit Messages
 Commit messages should be concise and descriptive, explaining what changed.
+
 ## Code Style, Linting & Formatting
 All code should follow the formatting and style conventions established by the project. Team
 members should check existing code and project configuration before introducing new patterns.
@@ -49,6 +55,7 @@ Before submitting a pull request:
 - Format and lint the changed code by calling `ruff check` in your local environment.
 - Resolve warnings and errors introduced by the changes.
 - Keep changes focused and avoid unrelated modifications.
+
 ## Testing
 Contributors are responsible for testing their changes before submitting a pull request. Testing
 requirements and commands will be finalized after the project environment and CI pipeline are
@@ -56,9 +63,15 @@ established. Depending on the change, different tests are required:
 - Unit tests
 - Integration tests
 - End-to-end tests
+
 New functionality should include appropriate tests. Bug fixes should include regression tests
 when practical to prevent an issue from reoccurring. Document all tests added/updated in the pull
 requests, or reasoning if that is not possible.
+
+Pytest is the framework used for the team's tests; all tests should be placed in `starter_script/tests`, in a file indicating the general category of tests being run. Make sure to include comments indicating what is being tested in each test file, and what species / layer data (if any) is needed to run that test file.
+
+See the [README.md](./README.md#5-testing) for test-related commands.
+
 ## Definition of Done
 A contribution is considered complete when:
 - The implementation meets the issue's requirements and acceptance criteria.
@@ -72,6 +85,7 @@ The team will identify the specific CI jobs and required checks once the reposit
 configured. CI jobs are owned by the Quality Owner, while tests are owned by the Testing and
 Quality Assurance Lead. Additionally, the Documentation Manager is responsible for confirming
 the completeness of code documentation before any changes are merged.
+
 ## Contribution Norm
 Every team member is expected to contribute at least one piece of accepted work per sprint.
 Contributions may include code, tests, documentation, bug fixes, or other agreed-upon project
@@ -82,6 +96,7 @@ should follow the partner's established processes.
 Accepted work must meet the relevant requirements, be documented when necessary, and
 receive the required review or approval. Team members should communicate early if they
 encounter blockers or anticipate difficulty completing an assigned task.
+
 ## Pull Requests & Reviews
 All changes should be submitted through pull requests unless the team agrees on an exception.
 Pull requests should include:
@@ -95,16 +110,24 @@ project conventions, and include appropriate tests. Reviewers should provide con
 feedback, and authors should address requested changes before merging.
 The required number of approvals, branch protection rules, pull request templates, and status
 checks will be established when repository settings are finalized.
+
 ## CI/CD
 The team will use the repository's configured continuous integration and deployment pipeline to
 automate applicable checks and support reliable releases.
-The specific pipeline, required jobs, and deployment process will be documented once they are
-established.
+
+As of the end of Fall term, the CI job that runs on every PR will do the following:
+- Check out the repo and install python and other script dependencies
+- Run the Ruff linter to check for formatting issues
+- Compile the python code to make sure there are no syntax errors
+- Run `test_script_functionality.py` to make sure any script changes did not break the logic of the script's map layer generation and combination.
+
 Contributors should verify that required CI checks pass before merging. If a check fails, review
 its logs, resolve the issue, and rerun the checks. Do not bypass required checks without team
 agreement.
+
 The Quality Owner is responsible for maintaining the health of the repository, managing the CI
 pipeline, and overseeing deployments and rollbacks.
+
 ## Security & Secrets
 Security and confidentiality must be considered throughout development.
 Contributors must:
@@ -115,9 +138,11 @@ Contributors must:
 - Report suspected vulnerabilities or accidental exposure of sensitive information to the team promptly.
 - Do not publish details of a suspected vulnerability publicly before coordinating with the team and project partner.
 - The team will document approved security scanning tools and dependency update requirements once the development environment is established.
+
 ## Documentation Expectations
 Documentation should be updated alongside code changes so that the project remains
 understandable and maintainable.
+
 Depending on the change, contributors should update:
 - The README and setup instructions.
 - Relevant technical documentation.
@@ -126,26 +151,27 @@ Depending on the change, contributors should update:
 - Architecture Decision Records (ADRs) for significant technical decisions.
 - Meeting notes or other project records when applicable.
 - Code should be readable, with comments and docstrings used where they clarify non-obvious behavior or important implementation decisions.
+
 Significant decisions affecting project architecture, tooling, or project-wide functionality should
 be documented. Meeting summaries and project documentation should be uploaded to the team's
 agreed-upon repository or shared folder. If external resources or AI-generated code are used, cite
 them appropriately and ensure that the contributor understands the code before integrating it.
+
 ## Release Process
-The Quality Owner is responsible for overseeing releases, managing deployments, and
-coordinating rollbacks when necessary. The release process, versioning scheme, tagging
-conventions, and deployment commands will be established once the project environment and
-CI/CD pipeline are finalized.
+The Quality Owner is responsible for overseeing releases, managing deployments, and coordinating rollbacks when necessary. Since our project will be locally hosted by users, it does not have a traditional deployment process; rather, deployment here will simply refer to when changes are merged into main. Any changes to this deployment process will be documented below.
+
 Before a release:
 - Confirm that the changes meet the Definition of Done.
 - Verify that required tests and CI checks pass.
 - Ensure relevant documentation is current.
 - Obtain any required approvals.
 - Follow the agreed-upon deployment procedure.
+
 If a release introduces a significant issue, the Quality Owner will coordinate a rollback to a
-previous working release when necessary. Release notes and documentation should record
-relevant changes. Project-wide changes affecting scope, direction, or major functionality must be
-discussed with the project partner and receive the required approval before implementation or
-release.
+previous working release when necessary. Again, since deployment here refers to merging into main, rollbacks simply mean reverting changes that have been merged into main. This can be done by clicking `revert` at the bottom of a merged PR. 
+
+Release notes and documentation should record relevant changes. Project-wide changes affecting scope, direction, or major functionality must be discussed with the project partner and receive the required approval before implementation or release.
+
 ## Support & Contact
 For day-to-day questions, task coordination, and blockers, use the team's Discord server. Team
 members should respond to direct Discord questions within 24 hours. General questions directed

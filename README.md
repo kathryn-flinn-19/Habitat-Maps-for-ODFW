@@ -2,7 +2,7 @@
 
 An OSU CS Capstone project for the Oregon Department of Fish and Wildlife (ODFW). The goal is an accessible tool that lets wildlife experts view and edit species range and habitat maps, built from existing USGS maps and from machine-learning approaches, and that is easy to download, run and use.
 
-**Status:** design phase (fall 2026). The team has choseb the application's stack; see [Design](docs/design.md). What runs today is the starter script, which the team has annotated: it turns a USGS Gap Analysis Project (GAP) species habitat model into a habitat map, using three of the project's eleven planned data sources. It can run for two species, the kit fox, and the western toad, and saves a PNG for each species' habitat map.
+**Status:** design phase (fall 2026). The team has chosen the application's stack; see [Design](docs/design.md). What runs today is the starter script, which the team has annotated: it turns a USGS Gap Analysis Project (GAP) species habitat model into a habitat map, using three of the project's eleven planned data sources. It can run for two species, the kit fox and the western toad, and saves a PNG for each species' habitat map. Additionally, we have a simple Oregon HUC selector to act as the walking skeleton of our frontend UI; see [Front end](#front-end) for more details.
 
 ## Project layout
 
@@ -48,13 +48,51 @@ cd Habitat-Maps-for-ODFW/starter_script
 
 ### 2. Create the Python environment
 
-Follow the [starter script setup guide](starter_script/README.md) to install conda and the dependencies (matplotlib, geopandas, rasterio). It also covers adding conda to your PATH on Windows.
+#### Setting up Anaconda on your computer
 
-### 3. Download the required data layers
+- [Download Anaconda3 or Miniconda 3](https://www.anaconda.com/download)
+- Open an Anaconda command prompt and enter `where conda` to find paths to your Anaconda installations. 
+- Open `Edit System Environment Variables` in your computer's control panel.
+- Click environment variables, select "Path" under User variables, and hit edit. 
+- Using the output from `where conda, add the following paths to your Path environment variable:
+    - C:/Users/<your_username>/miniconda3
+    - C:/Users/<your_username>/miniconda3/Library/bin
+    - C:/Users/<your_username>/miniconda3/Scripts
+
+#### Adding a Conda virtual environment to your code
+
+- Add a Conda virtual environment to manage this folder. To make it easier to reference the virtual environment in future steps, it is recommended to give it an actual name, such as `conda_env`. 
+- Relaunch your terminal session, then call `conda activate conda_env` to activate your virtual environment. If this is successful, the next prompt to be printed will be your cwd path, prefaced with (`conda_env`).
+
+#### Install dependencies
+
+- Call `conda install conda-forge::matplotlib` to install matplotlib.
+    - Note: this should also install `numpy`.
+- Call `conda install geopandas` to install geopandas.
+    - Note: this should also install `pandas`.
+- Call `conda install rasterio` to install rasterio.
+- Call `conda install conda-forge::pytest` to install pytest.
+- Troubleshooting: these commands may fail at first if you have not accepted the Anaconda terms of service. The error message will tell you what commands to run to accept the terms of service; simply copy and paste these into an **Anaconda prompt**, then restart your shell session.
+
+### 3. Download and extract the required data layers
 
 The data layers can be downloaded from [this Google Drive folder](https://drive.google.com/drive/u/0/folders/17yhUareEV8uK9SJkbQap_B0jqbHZdGXT). Note that, in the current starter script, only the elevation, Gap, and hydrology layers are referenced; however, the other layers will be incorporated into the script during Winter term.
 
-After downloading the data, unzip it into your `starter_script` folder such that your folder layout has `starter_script/data/hydro`, `starter_script/data/elevation`, etc.
+After downloading the data, unzip it into your `starter_script` folder such that your `starter_script/data` folder looks like this:
+
+```
+starter_script/
+  data/
+    species/
+      kit_fox/
+      western_toad/
+      . . .               Other species folders; excluded here for simplicity
+    boundaries/
+    elevation/
+    gap_map/
+    hydro/
+    . . .                 Other data layer folders; excluded here for simplicity
+```
 
 Do not commit these downloads; they are too large for GitHub. Never commit data ODFW shares with the team that is not public, or paste it into AI tools; see [Contributing](CONTRIBUTING.md).
 
@@ -63,42 +101,99 @@ Do not commit these downloads; they are too large for GitHub. Never commit data 
 From `starter_script/`:
 
 ```bash
-mkdir figures
 python script.py
 ```
 
-The script prints `Saved figures/kit_fox_habitat_map.png` when it finishes. Habitat cells are light blue and iNaturalist sightings are red dots.
+The script prints `Saved figures/kit_fox_habitat_map.png` and `Saved figures/western_toad_habitat_map.png` when it finishes. Habitat cells are light blue and iNaturalist sightings are red dots.
 
-## Adding a species
+### 5. Testing
+All tests are found in `starter_script/tests`. Run these tests with **pytest**, not by running a test file with Python.
+`conftest.py` makes `script.py` importable and sets the working folder to `starter_script/`.
+Only pytest loads it, so `python test_data_integrity.py` fails with `ModuleNotFoundError`.
+
+#### Prerequisite: Environment and data set-up
+
+Make sure you have your virtual environment set up with all dependencies downloaded before running tests. To check your setup:
+
+```
+python -m pytest --version
+python -c "import geopandas, rasterio"
+```
+
+The tests read the data files in `starter_script/data/`. Therefore, it is critical to download and set up the required data, [as detailed above](#3-download-and-extract-the-required-data-layers). Without these files, tests that need them --- such as those in `starter_script/tests/test_data_integrity` --- will fail.
+
+#### Run the tests
+
+From the repo root:
+
+```
+python -m pytest starter_script/tests -v
+```
+
+From `starter_script/`, drop the folder name: `python -m pytest tests -v`.
+
+| To | Add |
+|---|---|
+| Run one file | the file's path, e.g. `starter_script/tests/test_data_integrity.py` |
+| Run one test or species in `test_data_integrity` | `-k kit_fox` |
+| See printed output, such as IoU scores | `-s` |
+
+For example, to see the kit fox raster comparison scores:
+
+```
+python -m pytest starter_script/tests/test_raster_comparison.py -v -s -k kit_fox
+```
+
+#### What the tests check
+
+- **`test_data_integrity.py`:** each species' config and data files exist and load, the state boundaries include Oregon, each `*_main` function in `script.py` points to a real config.
+- **`test_script_functionality.py`:** Functions in the script that build and combine Raster Map layers do so correctly.
+
+#### Common mistakes
+
+- **`ModuleNotFoundError: No module named 'script'`:** the test file was run with `python` or VS Code's **Run Python File**. Use pytest, or the **Testing** panel (beaker icon) in VS Code.
+- **`No module named pytest`:** pytest isn't installed in the active environment. See step 1.
+- **`0 selected` / `deselected`:** `pytest -m <file>` selects markers, not files. Pass the file path without `-m`.
+- **`zsh: parse error`:** check `-k` names for typos such as `kit)fox`.
+
+## Expanding the script: Adding a species
 
 1. Download the species' GAP habitat model (JSON) and range (shapefile) from ScienceBase into `data/species/<species>/`.
 2. Optionally download its iNaturalist observation data from ScienceBase into the same folder as specified in (1).
 3. Write `data/species/<species>/<species>.yaml` with `habitat_model` (required), `species_range` (required), and `inaturalist_observations` (optional).
 4. Add a function like `kit_fox_main()` in `script.py` that calls `plot_species_habitat` with that YAML, and call it from `main()`.
 
-The habitat model JSON must contain a Northwest model. `yuma_bat_main()` and `western_toad_main()` are stubs; their config files do not exist yet.
+The habitat model JSON must contain a Northwest model. `yuma_bat_main()` is a stub; its config file does not exist yet.
 
 ## Front End
 
-As of right now, the front end is a separate entity from the inherited codebase and requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order:
-
-`npm i or npm install`
-or
-` npm install svelte`
-` npm install D3`
-
-To launch the front end run the following commands:
+As of right now, the front end is a separate entity from the inherited codebase. It provides the walking skeleton's HUC selection UI, and will be expanded during Winter term to include a way to view and modify generated habitat maps and deductive rulesets. The front end requires D3.js and Svelte/SvelteKit as dependencies; these can be installed through NPM in any order. **Remember to install these dependencies in `starter_script/frontend`**. 
 
 ```bash
-cd Habitat-Maps-for-ODFW/starter_script/frontend
+  cd starter_script/frontend
+  npm i or npm install
+```
+
+Or:
+
+```bash
+  cd starter_script/frontend
+  npm install svelte
+  npm install D3
+```
+
+To launch the front end after installing dependencies, run the following commands. Note that this command assumes that you are in `starter_script/frontend`; if you are not, run `cd starter_script/frontend` to get there before running the following command.
+
+```bash
 npm run dev
 ```
-From there, ctrl + click on the localhost link provided in the terminal
+From there, ctrl + click on the localhost link provided in the terminal.
 
 ## Known limitations
 
 - The map plots every iNaturalist observation, including ones not yet research grade.
 - The GAP models and land cover describe conditions around 2001.
+- Only three of the eleven data layers are supported in the script so far.
 - Output is a PNG image only.
 
 ## Documentation
