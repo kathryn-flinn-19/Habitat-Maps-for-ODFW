@@ -82,7 +82,7 @@ class DataLayers:
     gap_land_cover=Path("data/gap_map/lcgap_nw.tif")
     elevation=Path("data/elevation/elev_nw_oregon.tif")
     hydrography=Path("data/hydro")
-    state_boundaries= Path("data/boundaries/cb_2024_us_state_20m.shp")
+    state_boundaries= Path("data/boundaries/oregon.shp")
 
 """
     parses a given yaml file to return the values it included for habitat_model,
@@ -531,7 +531,7 @@ def yuma_bat_main() -> None:
 
 
 def kit_fox_main() -> None:
-    plot_species_habitat(Path("data/species/kit_fox/kit_fox.yaml"), "", Path("figures/kit_fox_habitat_map-updated2.png"))
+    plot_species_habitat(Path("data/species/kit_fox/kit_fox.yaml"), "", Path("figures/kit_fox_habitat_map.png"))
 
 def western_toad_main() -> None:
     plot_species_habitat(Path("data/species/western_toad/western_toad.yaml"), "", Path("figures/western_toad_habitat_map.png"))
