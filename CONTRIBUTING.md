@@ -11,27 +11,30 @@ If a conflict arises, team members should first attempt to discuss the issue pri
 cannot be resolved, the team should seek guidance from the professor or instructional team.
 
 ## Getting Started
-Repository access, development environment requirements, and setup instructions will be
-finalized once the team establishes access to the project repository.
+Setup instructions can be found in [README.md](./README.md#quickstart).
+
 Before contributing, team members should:
 - Obtain access to the project repository and required development tools.
 - Follow the setup instructions in the project README.
 - Configure any required environment variables or local settings.
 - Verify that the application runs locally before making changes.
+
 Never commit passwords, API keys, access tokens, or other sensitive information to the
-repository. Instructions for handling environment variables and secrets will be documented once
-the development environment is established.
+repository.
 
 ## Branching & Workflow
 The team will use GitHub to manage code contributions and coordinate development. 
+
 Our general workflow is:
 - Start by reviewing or receiving an assigned issue.
 - Create a separate branch for the issue or feature being worked on.
     - Note: keep branches focused on a single issue or related set of changes.
+    - Please format branch names like so: `<GH username>/<change being worked on or relevant Project Board issue number>`
 - Implement the changes and test them locally.
 - Commit the changes with descriptive commit messages.
 - Open a pull request for review.
 - Address reviewer feedback and ensure all required checks pass before merging.
+
 Do not commit directly to the default branch. All code must be reviewed before it may be merged into the default branch, so as to keep the codebase clean and functionally correct.
 
 ## Issues & Planning
@@ -49,8 +52,8 @@ Commit messages should be concise and descriptive, explaining what changed.
 
 ## Code Style, Linting & Formatting
 All code should follow the formatting and style conventions established by the project. Team
-members should check existing code and project configuration before introducing new patterns.
-Code formatting is determined by the Ruff linter and formatter.
+members should check existing code and project configuration before introducing new patterns. Code formatting is determined by the Ruff linter and formatter.
+
 Before submitting a pull request:
 - Format and lint the changed code by calling `ruff check` in your local environment.
 - Resolve warnings and errors introduced by the changes.
@@ -58,19 +61,14 @@ Before submitting a pull request:
 
 ## Testing
 Contributors are responsible for testing their changes before submitting a pull request. Testing
-requirements and commands will be finalized after the project environment and CI pipeline are
-established. Depending on the change, different tests are required:
+commands can be found in the [README.md](./README.md#5-testing). Depending on the change, different tests are required:
 - Unit tests
 - Integration tests
 - End-to-end tests
 
-New functionality should include appropriate tests. Bug fixes should include regression tests
-when practical to prevent an issue from reoccurring. Document all tests added/updated in the pull
-requests, or reasoning if that is not possible.
+New functionality should include appropriate tests. Bug fixes should include regression tests when practical to prevent an issue from reoccurring. Document all tests added/updated in the pull requests, or reasoning if that is not possible.
 
 Pytest is the framework used for the team's tests; all tests should be placed in `starter_script/tests`, in a file indicating the general category of tests being run. Make sure to include comments indicating what is being tested in each test file, and what species / layer data (if any) is needed to run that test file.
-
-See the [README.md](./README.md#5-testing) for test-related commands.
 
 ## Definition of Done
 A contribution is considered complete when:
@@ -98,24 +96,26 @@ receive the required review or approval. Team members should communicate early i
 encounter blockers or anticipate difficulty completing an assigned task.
 
 ## Pull Requests & Reviews
-All changes should be submitted through pull requests unless the team agrees on an exception.
+All changes should be submitted through pull requests. Please run `ruff check` on your code before turning it into a PR to prevent messy commits.
+
 Pull requests should include:
 - A descriptive title and summary of the changes.
 - A reference to the associated issue, when applicable.
 - A description of how the changes were tested.
 - Screenshots or other supporting evidence when useful.
 - Any relevant documentation updates or known limitations.
-Reviewers should verify that the changes meet the requirements, are understandable, follow
-project conventions, and include appropriate tests. Reviewers should provide constructive
-feedback, and authors should address requested changes before merging.
-The required number of approvals, branch protection rules, pull request templates, and status
-checks will be established when repository settings are finalized.
+
+Reviewers should verify that the changes meet the requirements, are understandable, follow project conventions, and include appropriate tests. Reviewers should provide constructive feedback, and authors should address requested changes before merging.
+
+Direct pushes to main are not allowed, and thus, all changes must be approved through a PR. Two approvals are required for a PR to merge; however, note that any review requesting changes will block a merge until that review has been changed to an approval. The [CI/CD section](#cicd) indicates the tests that run on PRs into main.
+
+When merging a PR, opt to use the squash-merge method when possible, especially if your PR included several rounds of revision. This is necessary to keep the main branch's commit history clean and easy to understand.
 
 ## CI/CD
 The team will use the repository's configured continuous integration and deployment pipeline to
 automate applicable checks and support reliable releases.
 
-As of the end of Fall term, the CI job that runs on every PR will do the following:
+As of the end of Fall term, the CI job that runs on every PR does the following:
 - Check out the repo and install python and other script dependencies
 - Run the Ruff linter to check for formatting issues
 - Compile the python code to make sure there are no syntax errors
@@ -137,7 +137,6 @@ Contributors must:
 - Keep dependencies up to date according to the project's agreed-upon process.
 - Report suspected vulnerabilities or accidental exposure of sensitive information to the team promptly.
 - Do not publish details of a suspected vulnerability publicly before coordinating with the team and project partner.
-- The team will document approved security scanning tools and dependency update requirements once the development environment is established.
 
 ## Documentation Expectations
 Documentation should be updated alongside code changes so that the project remains
