@@ -37,9 +37,9 @@ Deployment (Fall term): Per the recommendation and agreement with our Project Pa
 
 ## Frontend Context Diagram
 <picture>
- <source media="(prefers-color-scheme: dark)" srcset="./diagrams/FrontEnd.svg">
- <source media="(prefers-color-scheme: light)" srcset="./diagrams/FrontEnd.svg">
- <img alt="Diagram going into the technical details of the frontend based on the page.svelte file" src="./diagrams/FrontEnd.svg">
+ <source media="(prefers-color-scheme: dark)" srcset="./diagrams/Frontend.svg">
+ <source media="(prefers-color-scheme: light)" srcset="./diagrams/Frontend.svg">
+ <img alt="Diagram going into the technical details of the frontend based on the page.svelte file" src="./diagrams/Frontend.svg">
 </picture>
 
 
