@@ -38,7 +38,7 @@ During these sessions, users will be asked to install and launch the application
 
 The scope and requirements of the project were confirmed with our project partner, Logan Sizemore, during our November 4, 2026 meeting. The resulting requirements were [merged into the main branch on November 8, 2026](https://github.com/kathryn-flinn-19/Habitat-Maps-for-ODFW/pull/24).
 
-Our project partner also agreed that the focus of fall term would be on design and architecture rather than deployment.
+Our project partner also agreed that the focus of fall term would be on design and architecture rather than development and implementation.
 
 This Definition of Shipped is currently a draft and will be reviewed with our project partner. Confirmation of the definition, outcome level, and success metrics will be documented here by Winter Week 3.
 
